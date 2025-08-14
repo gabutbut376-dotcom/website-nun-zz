@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Keren Zul</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(to bottom, #2193b0, #6dd5ed);
+        color: white;
+        text-align: center;
+        transition: background 0.5s, color 0.5s;
+    }
+    header {
+        padding: 20px;
+        background: rgba(0,0,0,0.3);
+        animation: fadeIn 1s ease-in-out;
+    }
+    nav {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin: 10px 0;
+    }
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        background: rgba(255,255,255,0.2);
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+    nav a:hover {
+        background: rgba(255,255,255,0.4);
+        transform: scale(1.1);
+    }
+    main {
+        padding: 20px;
+        animation: fadeInUp 1s ease-in-out;
+    }
+    footer {
+        padding: 10px;
+        background: rgba(0,0,0,0.3);
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+    }
+    button {
+        padding: 10px 20px;
+        border: none;
+        background: #ff9800;
+        color: white;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #e68900;
+        transform: scale(1.1);
+    }
+    .dark-mode {
+        background: #121212;
+        color: #f1f1f1;
+    }
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+    @keyframes fadeInUp {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+</audio>
+
+<header>
+    <h1>🌟 Website Keren Zul 🌟</h1>
+    <p>Website pribadi dengan animasi & musik</p>
+</header>
+
+<nav>
+    <a href="#home">🏠 Home</a>
+    <a href="#tentang">ℹ️ Tentang</a>
+    <a href="#kontak">📞 Kontak</a>
+</nav>
+
+<main>
+    <section id="home">
+        <h2>Home</h2>
+        <p>Selamat datang di website keren ini!</p>
+        <button onclick="sayHello()">Klik Saya</button>
+    </section>
+
+    <section id="tentang">
+        <h2>Tentang</h2>
+        <p>Website ini dibuat dengan HTML, CSS, dan JavaScript, plus fitur musik & mode gelap.</p>
+    </section>
+
+    <section id="kontak">
+        <h2>Kontak</h2>
+        <p>Email: <a href="mailto:email@example.com" style="color: yellow;">email@example.com</a></p>
+    </section>
+</main>
+
+<footer>
+    <button onclick="toggleMusic()">🎵 Musik</button>
+    <button onclick="toggleDarkMode()">🌙 Mode</button>
+</footer>
+
+<script>
+    const music = document.getElementById("bgMusic");
+    let musicPlaying = false;
+
+    function sayHello() {
+        alert("Halo Zul! Terima kasih sudah mengunjungi 😄");
+    }
+
+    function toggleMusic() {
+        if (musicPlaying) {
+            music.pause();
+        } else {
+            music.play();
+        }
+        musicPlaying = !musicPlaying;
+    }
+
+    function toggleDarkMode() {
+        document.body.classList.toggle("dark-mode");
+    }
+</script>
+
+</body>
+</html>
